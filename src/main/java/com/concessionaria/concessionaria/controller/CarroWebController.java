@@ -14,6 +14,7 @@ import com.concessionaria.concessionaria.dto.CarroRequestDTO;
 import com.concessionaria.concessionaria.service.CarroService;
 
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Controlador responsável por gerenciar toda a parte WEB relacionada aos
@@ -23,15 +24,13 @@ import jakarta.validation.Valid;
  * criar novo carro - Salvar novo carro - Formulário de edição - Atualizar carro
  * existente - Excluir carro
  */
+@RequiredArgsConstructor 
 @Controller
 @RequestMapping("/carros") // Todas as rotas começam com /carros
 public class CarroWebController {
 
     private final CarroService service;
 
-    public CarroWebController(CarroService service) {
-        this.service = service;
-    }
 
     //LISTAR (com filtro opcional por modelo)
     /**
@@ -46,7 +45,7 @@ public class CarroWebController {
 
             // Filtra a lista completa, mantendo apenas carros cujo modelo contém o texto digitado
             model.addAttribute("carros", service.listarTodos().stream()
-                    .filter(c -> c.getModelo().toLowerCase().contains(modelo.toLowerCase()))
+                    .filter(c -> ((String) c.getModelo()).toLowerCase().contains(modelo.toLowerCase()))
                     .toList());
 
             // Mantém o texto digitado para exibir no campo de busca
